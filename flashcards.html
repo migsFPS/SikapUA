@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduShare | Flashcards</title>
+  <link rel="stylesheet" href="generator.css">
+  <link rel="stylesheet" href="flashcards.css">
+  <link rel="icon" type="image/png" href="/image/Favicon.png">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/" aria-label="EduShare home">
+    <img src="image/photo.png" alt="EduShare Logo" class="brand-logo">
+    <div>EduShare
+      <small>UNIVERSITY OF THE ASSUMPTION</small>
+    </div>
+  </a>
+  <nav class="ua-nav" aria-label="Main navigation"></nav>
+  <div class="top-right">
+    <a class="logout" href="/" style="text-decoration:none">Back to EduShare</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero generator-heading">
+    <h1 id="setTitle">Loading <span>flashcards…</span></h1>
+    <p id="setMeta"></p>
+  </section>
+
+  <section class="builder study hidden" id="studyBox">
+    <div class="study-progress" id="progress" aria-live="polite"></div>
+
+    <button type="button" class="flip-card" id="flipCard" aria-label="Flip flashcard">
+      <span class="flip-inner">
+        <span class="flip-face flip-front">
+          <small>DEFINITION</small>
+          <span class="flip-text" id="frontText"></span>
+          <em>Click to reveal the answer</em>
+        </span>
+        <span class="flip-face flip-back">
+          <small>CORRECT ANSWER</small>
+          <span class="flip-text" id="backText"></span>
+          <em>Click to flip back</em>
+        </span>
+      </span>
+    </button>
+
+    <div class="study-controls">
+      <button type="button" class="primary" id="prevBtn">← Previous</button>
+      <button type="button" class="study-secondary" id="shuffleBtn">Shuffle</button>
+      <button type="button" class="primary" id="nextBtn">Next →</button>
+    </div>
+  </section>
+
+  <section class="builder hidden" id="errorBox">
+    <p id="errorText" class="status error" style="margin:0"></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <strong>EduShare </strong> · University of the Assumption · Learning support prototype
+  <br>
+  <a href="https://web.ua.edu.ph/#enroll" target="_blank" rel="noopener">
+    Visit the official UA website
+  </a>
+</footer>
+
+<script src="flashcards.js" defer></script>
+</body>
+</html>

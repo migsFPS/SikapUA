@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{*.html,*.css,*.js,image/**,backend/**/*.js,backend/**/*.sql}"
+    }
+  },
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index" },
+    { "src": "/verify-email", "dest": "/verify.html" },
+    { "src": "/reset-password", "dest": "/reset-password.html" },
+    { "src": "/login", "dest": "/login.html" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/api/index" }
+  ]
+}

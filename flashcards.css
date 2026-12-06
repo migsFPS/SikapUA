@@ -1,0 +1,25 @@
+/* Student flashcard study page */
+.study{text-align:center}
+.study-progress{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:14px}
+.flip-card{display:block;width:100%;min-height:280px;border:0;padding:0;background:transparent;perspective:1200px;text-align:center;color:inherit}
+.flip-inner{display:block;position:relative;width:100%;min-height:280px;transition:transform .5s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;border-radius:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.flip-front{background:#f8faff}
+.flip-back{background:var(--navy);color:#fff;transform:rotateY(180deg);border-color:var(--navy)}
+.flip-face small{font-size:11px;letter-spacing:1.4px;font-weight:800;color:var(--blue)}
+.flip-back small{color:var(--gold)}
+.flip-text{font-size:clamp(18px,2.6vw,26px);line-height:1.45;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow-y:auto}
+.flip-face em{font-size:12px;color:var(--muted);font-style:normal}
+.flip-back em{color:#c9d6f0}
+.study-controls{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.study-controls .primary{min-width:140px}
+.study-controls .primary:disabled{opacity:.45;cursor:not-allowed}
+.study-secondary{border:1px solid var(--line);background:#fff;color:#1765c5;font-weight:700;border-radius:9px;padding:0 22px;min-height:52px}
+.study-secondary:hover{background:#eef4ff}
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+
+/* Keep the footer pinned to the bottom of the screen on short pages */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%}
+body>.footer{flex-shrink:0}

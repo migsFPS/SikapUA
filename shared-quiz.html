@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduShare | Teacher Quiz</title>
+  <link rel="stylesheet" href="generator.css">
+  <link rel="icon" type="image/png" href="/image/Favicon.png">
+</head>
+<body>
+
+<!-- MAIN EXAM CONTAINER (same structure and styling as quiz.html) -->
+<div id="quizContainer" class="quiz-exam-wrapper" tabindex="-1">
+
+<header class="topbar">
+  <a class="brand" href="generator.html" aria-label="EduShare home">
+    <img src="image/photo.png" alt="EduShare Logo" class="brand-logo">
+    <div>EduShare
+      <small>UNIVERSITY OF THE ASSUMPTION</small>
+    </div>
+  </a>
+
+  <div class="top-right">
+    <span class="signed-in" id="signedInAs"></span>
+  </div>
+</header>
+
+<main class="assessment-container" id="quizMain" tabindex="-1">
+
+  <!-- 1. LOADING SCREEN -->
+  <section id="quizLoadingScreen" class="quiz-loader">
+    <div class="spinner" aria-hidden="true"></div>
+    <h2 style="color:var(--navy);margin:0 0 10px">Loading Your Quiz</h2>
+    <p style="color:var(--muted);margin:0;line-height:1.6">Checking your account and your quiz link…</p>
+  </section>
+
+  <!-- 2. ERROR / ACCESS SCREEN -->
+  <section id="quizErrorScreen" class="quiz-loader hidden">
+    <div style="font-size:48px;color:#b42318;margin-bottom:16px" aria-hidden="true">⚠️</div>
+    <h2 style="color:var(--navy);margin:0 0 10px" id="quizErrorTitle">Quiz Not Available</h2>
+    <p style="color:var(--muted);margin:0 0 24px;line-height:1.6" id="quizErrorMessage"></p>
+    <a href="generator.html" class="primary" id="quizErrorLink" style="display:inline-block;text-decoration:none;padding:12px 24px">
+      Back to EduShare
+    </a>
+  </section>
+
+  <!-- 3. PRE-QUIZ SCREEN -->
+  <section id="preQuizScreen" class="start-card hidden">
+    <div class="start-card-header">
+      <div class="eyebrow" style="color:var(--blue);font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px">
+        QUIZ FROM YOUR TEACHER
+      </div>
+      <h1 id="preQuizTitle">Ready to Begin</h1>
+      <div class="meta" id="preQuizSubtitle"></div>
+    </div>
+
+    <div class="quiz-specs">
+      <div class="spec-box"><small>Questions</small><strong id="specCount">--</strong></div>
+      <div class="spec-box"><small>Time Limit</small><strong id="specTime">--</strong></div>
+      <div class="spec-box"><small>Passing Score</small><strong id="specPassing">--</strong></div>
+      <div class="spec-box"><small>Student</small><strong id="specStudent" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">--</strong></div>
+    </div>
+
+    <div class="integrity-notice">
+      <h3>Exam Mode &amp; Anti-Cheat Monitoring</h3>
+      <ul>
+        <li><strong>Tab and window switching is monitored.</strong> Switching to another browser tab or window, or leaving the quiz window, is recorded as a violation.</li>
+        <li>You will see a warning for each violation. After <strong id="specViolations">3</strong> violations your quiz is <strong>submitted automatically</strong>.</li>
+        <li>Reloading or closing this page also counts as a violation when you return.</li>
+        <li>The timer keeps running even if you leave. When it reaches zero the quiz is submitted automatically.</li>
+        <li id="retakeNote"></li>
+      </ul>
+      <p class="hint" style="margin:10px 0 0">Browsers can only report that this page lost focus or was hidden; activity in other applications cannot always be detected.</p>
+    </div>
+
+    <div class="start-actions">
+      <button type="button" class="start-quiz-btn" id="startQuizBtn">▶ Start Quiz</button>
+      <a href="generator.html" class="back-btn">Cancel &amp; Return</a>
+    </div>
+    <div class="status" id="startStatus" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 4. ACTIVE QUIZ SCREEN -->
+  <section id="activeQuizScreen" class="hidden">
+    <div class="active-quiz-centered-wrap">
+      <div class="assessment-bar">
+        <div>
+          <strong style="color:var(--navy);font-size:16px" id="activeQuizTitle">Quiz</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px" id="activeQuizMeta"></div>
+        </div>
+        <div class="exam-bar-right">
+          <span class="exam-violations" id="violationPill" title="Violations recorded">Violations: 0 / 3</span>
+          <span class="exam-timer" id="timerPill" role="timer" aria-live="off">
+            <span class="assessment-dot"></span>
+            <span id="timerText">--:--</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="q-progress-wrap">
+        <div class="q-progress-info">
+          <span id="questionStepText">Question 1 of 1</span>
+          <span id="questionProgressPct">0%</span>
+        </div>
+        <div class="q-progress-track">
+          <div class="q-progress-bar" id="quizProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Question navigation -->
+      <div class="q-nav-chips" id="questionNav" aria-label="Question navigation"></div>
+
+      <form id="quizForm">
+        <div id="questions"></div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="nav-btn prev-btn hidden" id="prevQuestionBtn">← Previous</button>
+          <button type="button" class="primary nav-btn next-btn" id="nextQuestionBtn">Next Question →</button>
+          <button type="submit" class="submit-btn hidden" id="submitAnswersBtn">Submit Quiz ✓</button>
+        </div>
+        <div class="quiz-submit-early">
+          <button type="button" class="back-btn" id="submitEarlyBtn">Submit Quiz now</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. RESULTS SCREEN -->
+  <section id="quizResultsScreen" class="quiz-results hidden" style="margin-top:0">
+    <div class="results-head">
+      <h2>Assessment Complete</h2>
+      <a href="generator.html" class="primary" style="display:inline-flex;align-items:center;text-decoration:none;padding:9px 18px;font-size:13px">
+        Back to EduShare
+      </a>
+    </div>
+
+    <div class="exam-notice hidden" id="resultNotice"></div>
+    <div id="scoreBox" class="score" style="margin-top:20px" aria-live="polite"></div>
+    <div class="quiz-summary-row" id="resultSummary" style="margin-top:16px"></div>
+
+    <div style="margin-top:26px">
+      <h3 style="color:var(--navy);margin-bottom:14px">Results Summary &amp; Answer Review</h3>
+      <div id="reviewedQuestions"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>EduShare </strong> · University of the Assumption · Academic Assessment Portal
+</footer>
+
+<!-- WARNING / CONFIRM MODAL -->
+<div id="examModal" class="fs-modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="examModalTitle" aria-describedby="examModalText">
+  <div class="fs-modal-card exam-modal-card">
+    <div class="fs-modal-icon exam-modal-icon" id="examModalIcon" aria-hidden="true">!</div>
+    <h2 id="examModalTitle"></h2>
+    <p id="examModalText"></p>
+    <div class="exam-modal-actions">
+      <button type="button" class="restart-btn exam-modal-primary" id="examModalOk">OK</button>
+      <button type="button" class="back-btn exam-modal-secondary hidden" id="examModalCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</div> <!-- /quizContainer -->
+
+<script src="shared-quiz.js" defer></script>
+</body>
+</html>
